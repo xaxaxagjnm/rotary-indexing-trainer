@@ -1,0 +1,35 @@
+/* style.css - Pengaturan tampilan kustom */
+
+/* Gaya tombol navigasi sidebar */
+.nav-btn {
+    color: #94a3b8; /* slate-400 */
+}
+
+.nav-btn:hover {
+    background-color: #1e293b; /* slate-800 */
+    color: #f8fafc; /* slate-50 */
+}
+
+.nav-btn.active {
+    background-color: #2563eb; /* blue-600 */
+    color: #ffffff;
+}
+
+/* Scrollbar halus untuk area konten */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
