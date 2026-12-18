@@ -242,10 +242,10 @@ function renderContent(searchQuery = '') {
                     </div>
                     <div onclick="switchTab('spesifikasi')" class="cursor-pointer bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:border-blue-400 transition-all">
                         <div class="flex items-center justify-between">
-                            <span class="text-sm font-medium text-slate-500">Spesifikasi & Kalibrasi</span>
+                            <span class="text-sm font-medium text-slate-500">Komponen yang Digunakan</span>
                             <div class="p-2 bg-emerald-50 text-emerald-600 rounded-lg"><i data-lucide="cpu" class="w-5 h-5"></i></div>
                         </div>
-                        <p class="text-2xl font-bold text-slate-800 mt-3">6-Station</p>
+                        <p class="text-2xl font-bold text-slate-800 mt-3">13 Item</p>
                     </div>
                     <div onclick="switchTab('video')" class="cursor-pointer bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:border-blue-400 transition-all">
                         <div class="flex items-center justify-between">
@@ -262,9 +262,7 @@ function renderContent(searchQuery = '') {
                         <p class="text-2xl font-bold text-slate-800 mt-3">${DATA_ANGGOTA.length} Orang</p>
                     </div>
                 </div>
-            </div>
-
-            <!-- Card: Detail Alat & Kegunaan -->
+                <!-- Card: Detail Alat & Kegunaan -->
             <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
                  <div class="flex items-center gap-2.5 mb-3">
                      <div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
@@ -331,6 +329,9 @@ function renderContent(searchQuery = '') {
                     </ul>
                 </div>
             </div>
+            </div>
+
+            
         `;
     } else if (currentTab === 'panduan') {
         const filtered = DATA_PANDUAN.filter(p =>
