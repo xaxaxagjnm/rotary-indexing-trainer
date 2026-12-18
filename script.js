@@ -35,20 +35,93 @@ const DATA_PANDUAN = [
     }
 ];
 
-const DATA_SPESIFIKASI = {
-    teknis: [
-        { label: "Kontroler", detail: "ESP32 DevKit V1 (30-pin) + Expansion Shield (Dual-Core: Core 1 Motor, Core 0 Web)." },
-        { label: "Aktuator & Driver", detail: "Motor Stepper NEMA 17 (1,8°) + TMC2208 V2.0 (1/16 microstep)." },
-        { label: "Transmisi", detail: "Pulley GT2 20T : 60T (rasio reduksi 1:3) & Timing Belt GT2." },
-        { label: "Sensor & HMI", detail: "Hall Effect NJK-5002C (NPN NO, proteksi dioda 1N4148), LCD 16x2 I2C, Rotary Encoder KY-040, Buzzer Aktif, 3 Push Button TAB XB7, Step-Down LM2596S." }
-    ],
-    rumusKalibrasi: "(200 × 16 × 3) ÷ 6 = 1.600 pulsa / 60°",
-    troubleshooting: [
-        { masalah: "Layar LCD kosong", solusi: `Putar trimpot kontras modul I2C atau cek alamat <code class="bg-slate-100 text-amber-700 px-1.5 py-0.5 rounded font-mono text-xs">0x27</code> / <code class="bg-slate-100 text-amber-700 px-1.5 py-0.5 rounded font-mono text-xs">0x3F</code>.` },
-        { masalah: "Arah CW/CCW terbalik", solusi: `Ubah <code class="bg-slate-100 text-amber-700 px-1.5 py-0.5 rounded font-mono text-xs">INVERT_MOTOR_DIR = true</code> di <code class="bg-slate-100 text-amber-700 px-1.5 py-0.5 rounded font-mono text-xs">Config.h</code>.` },
-        { masalah: "Homing tidak berhenti tepat", solusi: `Geser posisi fisik sensor NJK-5002C agar sejajar magnet ST-1.` }
-    ]
-};
+const DATA_KOMPONEN = [
+    {
+        kategori: "A. Kendali & Catu Daya",
+        items: [
+            {
+                nama: "ESP32 DevKit V1 (30-Pin)",
+                deskripsi: "Mikrokontroler utama dual-core pemroses logika gerak, sensor, LCD, dan web host Wi-Fi lokal; dilengkapi tombol EN dan BOOT.",
+                foto: "01_ESP32_DevKit_V1.png"
+            },
+            {
+                nama: "ESP32 Expansion Shield (30-Pin)",
+                deskripsi: "Papan ekspansi dengan header 3-pin (S-V-G) dan header I2C terpisah (D22, D21, VCC, GND), jack daya DC6.5-16V, port USB5V, regulator 1117C 5.0, kapasitor 47µF/35V, dioda SS24, PWR-LED, serta jumper pilihan 3.3V/5V.",
+                foto: "02_Expansion_Shield.png"
+            },
+            {
+                nama: "Adaptor / PSU 12V DC",
+                deskripsi: "Catu daya utama untuk motor stepper dan sensor magnetik (min. 2A–3A, Common GND).",
+                foto: "03_PSU_12V_DC.png"
+            },
+            {
+                nama: "Modul Step-Down DC-DC LM2596S",
+                deskripsi: "Buck converter yang dapat diatur untuk menurunkan tegangan 12V menjadi 5,0V DC stabil bagi papan ekspansi dan modul 5V.",
+                foto: "04_Step_Down_LM2596S.png"
+            }
+        ]
+    },
+    {
+        kategori: "B. Aktuator, Driver & Sensor",
+        items: [
+            {
+                nama: "Driver Motor Stepper TMC2208 V2.0 + Heatsink",
+                deskripsi: "Modul pengendali motor stepper ultra-senyap dengan heatsink pendingin dan mode microstepping 1/16.",
+                foto: "05_Driver_TMC2208_V2.png"
+            },
+            {
+                nama: "Motor Stepper NEMA 17 (17HS4023)",
+                deskripsi: "Aktuator presisi dengan sudut langkah dasar 1,8° (200 step/putaran).",
+                foto: "06_Motor_NEMA_17.png"
+            },
+            {
+                nama: "Sensor Hall Effect NJK-5002C + 1 Magnet Neodymium",
+                deskripsi: "Sensor proximity magnetik non-kontak (NPN NO, suplai 6–36V DC; coklat +, biru GND, hitam OUT) yang mendeteksi magnet di bawah ST-1 sebagai titik nol mutlak 0°.",
+                foto: "07_Sensor_NJK_5002C.png"
+            }
+        ]
+    },
+    {
+        kategori: "C. Antarmuka (HMI) & Output",
+        items: [
+            {
+                nama: "LCD 16x2 & Modul I2C (PCF8574)",
+                deskripsi: "Penampil teks, angka, dan status mesin secara real-time melalui 2 jalur serial I2C (SDA & SCL).",
+                foto: "08_LCD_16x2_I2C.png"
+            },
+            {
+                nama: "Modul Rotary Encoder KY-040",
+                deskripsi: "Sensor putar digital 360° dengan tombol tekan terintegrasi (CLK, DT, SW, +, GND) untuk navigasi menu dan pengubahan nilai parameter.",
+                foto: "09_Encoder_KY_040.png"
+            },
+            {
+                nama: "Push Button Industri TAB XB7 (3x)",
+                deskripsi: "Tombol tekan panel manual warna Hijau (Start), Kuning (Index/Home), dan Merah (Stop/Pause).",
+                foto: "10_Push_Button_XB7.png"
+            },
+            {
+                nama: "Modul Buzzer Aktif",
+                deskripsi: "Indikator suara (low level trigger, pin GND, I/O, VCC) untuk konfirmasi tiba di station dan selesai homing.",
+                foto: "11_Buzzer_Aktif.png"
+            }
+        ]
+    },
+    {
+        kategori: "D. Proteksi & Mekanikal",
+        items: [
+            {
+                nama: "Elco 100µF/35V & Dioda 1N4148",
+                deskripsi: "Elco dipasang paralel pada jalur VM-GND driver untuk meredam lonjakan tegangan; dioda dipasang seri pada jalur OUT sensor untuk mengamankan pin logika 3,3V ESP32.",
+                foto: "13_Elco_100µF35V_&_Dioda_1N4148.png"
+            },
+            {
+                nama: "Mekanik Meja Putar & Transmisi GT2",
+                deskripsi: "Piringan akrilik warna hitam 6-station (60°/pos), poros utama dan bearing KP08 untuk putaran stabil tanpa oleng, serta pulley 20T & 60T dengan timing belt GT2 (reduksi 1:3) tanpa slip.",
+                foto: "12_Pulley_Belt_GT2.png"
+            }
+        ]
+    }
+];
 
 // Cukup 1 Video Tutorial
 const DATA_VIDEO = [
@@ -125,7 +198,7 @@ function switchTab(tabName) {
     const titles = {
         beranda: 'Beranda',
         panduan: 'Panduan Operasional',
-        spesifikasi: 'Spesifikasi & Kalibrasi',
+        spesifikasi: 'Komponen yang Digunakan',
         video: 'Video Tutorial',
         anggota: 'Tim Penyusun'
     };
@@ -157,11 +230,8 @@ function renderContent(searchQuery = '') {
                         Universitas Pamulang • Teknik Elektro
                     </span>
                     <h3 class="text-xl font-bold text-slate-800">Portal Dokumentasi Rotary Indexing Trainer</h3>
-                    <p class="text-slate-600 mt-2 text-sm leading-relaxed">
-                        Halaman ini dirancang untuk memudahkan mahasiswa dan dosen dalam mengakses panduan operasional, spesifikasi teknis &amp; rumus kalibrasi sudut, pemecahan masalah singkat, video tutorial, serta data tim penyusun secara terpusat.
-                    </p>
                 </div>
-
+              
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div onclick="switchTab('panduan')" class="cursor-pointer bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:border-blue-400 transition-all">
                         <div class="flex items-center justify-between">
@@ -193,6 +263,74 @@ function renderContent(searchQuery = '') {
                     </div>
                 </div>
             </div>
+
+            <!-- Card: Detail Alat & Kegunaan -->
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                 <div class="flex items-center gap-2.5 mb-3">
+                     <div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
+                        <i data-lucide="info" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-800">Detail Alat & Kegunaan</h3>
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                    <strong>Deskripsi Umum:</strong> Perangkat peraga (<em>trainer kit</em>) berbasis mikrokontroler yang menyimulasikan meja putar indeks (<em>rotary indexing table</em>) pada lini produksi otomasi industri. Menggunakan piringan akrilik warna hitam yang terbagi menjadi 6 pos kerja (<strong>ST-1 s/d ST-6</strong>) berjarak seragam <strong>60°</strong> (360° ÷ 6) dan digerakkan motor stepper melalui transmisi <em>pulley-belt</em> GT2 rasio <strong>1:3</strong>. Sistem memiliki dua antarmuka <em>real-time</em>: panel konsol fisik (LCD 16x2 I2C, Rotary Encoder, 3 Push Button) dan Web-Based HMI lokal via Wi-Fi ESP32 tanpa internet.
+                </p>
+                <!-- Fungsi & Tujuan Pembelajaran -->
+                <div class="mt-5 pt-5 border-t border-slate-100">
+                    <h4 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+                        <i data-lucide="target" class="w-4 h-4 text-emerald-600"></i>
+                        Fungsi &amp; Tujuan Pembelajaran
+                    </h4>
+                    <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 mt-0.5 shrink-0"></i>
+                            <span>Simulasi lini produksi melingkar dari pemuatan (<strong>ST-1</strong>), inspeksi sensor (<strong>ST-2</strong>), perakitan/pengepresan (<strong>ST-3</strong>), hingga pengeluaran barang (<strong>ST-6</strong>).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 mt-0.5 shrink-0"></i>
+                            <span>Kontrol posisi presisi (<em>motion control</em>) melalui konversi pulsa digital ke sudut putar dengan <em>microstepping</em>.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 mt-0.5 shrink-0"></i>
+                            <span>Transmisi mekanik &amp; rasio reduksi <em>pulley</em> dan <em>timing belt</em> untuk meningkatkan torsi serta meredam getaran (<em>backlash</em>).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 mt-0.5 shrink-0"></i>
+                            <span>Sistem kalibrasi (<em>homing</em>) pencarian titik referensi awal <strong>0°</strong> secara non-kontak.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 mt-0.5 shrink-0"></i>
+                            <span>Perancangan HMI, logika operasi, &amp; keamanan akses melalui panel fisik dan <em>web host</em> lokal terproteksi <em>login</em>.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Capaian Kompetensi Praktikum -->
+                <div class="mt-5 pt-5 border-t border-slate-100">
+                    <h4 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+                        <i data-lucide="award" class="w-4 h-4 text-blue-600"></i>
+                        Capaian Kompetensi Praktikum
+                    </h4>
+                    <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 shrink-0"></i>
+                            <span>Pengawatan sistem kontrol motor stepper dan sensor bertegangan logika <strong>3,3V</strong> secara aman.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 shrink-0"></i>
+                            <span>Kalibrasi pembatas arus (<strong>Vref</strong>) driver stepper sesuai spesifikasi motor NEMA 17.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 shrink-0"></i>
+                            <span>Pemrograman <em>Finite State Machine</em> (<code class="bg-slate-100 text-blue-700 px-1.5 py-0.5 rounded font-mono text-xs">IDLE</code>, <code class="bg-slate-100 text-blue-700 px-1.5 py-0.5 rounded font-mono text-xs">HOMING</code>, <code class="bg-slate-100 text-blue-700 px-1.5 py-0.5 rounded font-mono text-xs">RUNNING</code>, <code class="bg-slate-100 text-blue-700 px-1.5 py-0.5 rounded font-mono text-xs">DELAY</code>, <code class="bg-slate-100 text-blue-700 px-1.5 py-0.5 rounded font-mono text-xs">PAUSED</code>).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 shrink-0"></i>
+                            <span>Pembacaan sinyal kuadratur <em>Rotary Encoder</em>, komunikasi serial I2C LCD, penyimpanan NVS, dan perancangan Web Server / Web Host pada ESP32.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
         `;
     } else if (currentTab === 'panduan') {
         const filtered = DATA_PANDUAN.filter(p =>
@@ -212,53 +350,46 @@ function renderContent(searchQuery = '') {
             </div>
         `;
     } else if (currentTab === 'spesifikasi') {
-        const filteredTeknis = DATA_SPESIFIKASI.teknis.filter(t =>
-            t.label.toLowerCase().includes(searchQuery) || t.detail.toLowerCase().includes(searchQuery)
-        );
-        const filteredTroubleshoot = DATA_SPESIFIKASI.troubleshooting.filter(tr =>
-            tr.masalah.toLowerCase().includes(searchQuery) || tr.solusi.toLowerCase().includes(searchQuery)
-        );
+        const filteredGroups = DATA_KOMPONEN.map(grup => ({
+            kategori: grup.kategori,
+            items: grup.items.filter(item =>
+                item.nama.toLowerCase().includes(searchQuery) ||
+                item.deskripsi.toLowerCase().includes(searchQuery) ||
+                grup.kategori.toLowerCase().includes(searchQuery)
+            )
+        })).filter(grup => grup.items.length > 0);
+
         container.innerHTML = `
-            <div class="max-w-4xl mx-auto space-y-6">
-                <!-- Spesifikasi Teknis -->
-                <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-                    <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
-                        <i data-lucide="cpu" class="w-5 h-5 text-blue-600"></i>
-                        Spesifikasi Teknis
-                    </h3>
-                    <ul class="space-y-3 text-sm text-slate-700">
-                        ${filteredTeknis.map(t => `
-                            <li class="flex flex-col sm:flex-row sm:gap-2 pb-3 border-b border-slate-100 last:border-0 last:pb-0">
-                                <span class="font-semibold text-slate-900 sm:w-44 shrink-0">${t.label}</span>
-                                <span>${t.detail}</span>
-                            </li>
-                        `).join('') || '<li class="text-slate-500">Tidak ada spesifikasi yang cocok.</li>'}
-                    </ul>
-                </div>
-
-                <!-- Rumus Kalibrasi Sudut -->
-                <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-                    <h3 class="text-base font-bold text-blue-700 mb-3 flex items-center gap-2">
-                        <i data-lucide="calculator" class="w-5 h-5"></i>
-                        Rumus Kalibrasi Sudut (6-Station)
-                    </h3>
-                    <div class="bg-slate-900 text-amber-400 font-mono text-sm sm:text-base px-5 py-4 rounded-lg inline-block">
-                        ${DATA_SPESIFIKASI.rumusKalibrasi}
-                    </div>
-                </div>
-
-                <!-- Pemecahan Masalah Singkat -->
-                <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-                    <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center gap-2">
-                        <i data-lucide="wrench" class="w-5 h-5 text-amber-600"></i>
-                        Pemecahan Masalah Singkat
-                    </h3>
-                    <ul class="list-disc pl-5 space-y-2.5 text-sm text-slate-700 leading-relaxed">
-                        ${filteredTroubleshoot.map(tr => `
-                            <li><strong>${tr.masalah}:</strong> ${tr.solusi}</li>
-                        `).join('') || '<li class="text-slate-500 list-none -ml-5">Tidak ada poin yang cocok.</li>'}
-                    </ul>
-                </div>
+            <div class="max-w-5xl mx-auto space-y-8">
+                ${filteredGroups.map(grup => `
+                    <section class="space-y-4">
+                        <h3 class="text-base font-bold text-slate-800 border-b border-slate-200 pb-2 flex items-center gap-2">
+                            <i data-lucide="cpu" class="w-5 h-5 text-blue-600"></i>
+                            ${grup.kategori}
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                            ${grup.items.map(item => `
+                                <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:border-blue-400 transition-all flex flex-col">
+                                    <!-- Slot Foto Komponen -->
+                                    <div class="aspect-video bg-slate-100 border-b border-slate-200 flex items-center justify-center overflow-hidden">
+                                        ${item.foto
+                                            ? `<img src="${item.foto}" alt="Foto ${item.nama}" class="w-full h-full object-cover">`
+                                            : `<div class="text-center p-4 text-slate-400">
+                                                   <i data-lucide="image" class="w-8 h-8 mx-auto mb-1 stroke-[1.5]"></i>
+                                                   <span class="text-xs font-medium block">Slot Foto</span>
+                                               </div>`
+                                        }
+                                    </div>
+                                    <!-- Detail Komponen -->
+                                    <div class="p-4 flex-1 flex flex-col">
+                                        <h4 class="font-bold text-slate-800 text-sm leading-snug">${item.nama}</h4>
+                                        <p class="text-xs text-slate-600 mt-2 leading-relaxed flex-1">${item.deskripsi}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </section>
+                `).join('') || '<p class="text-slate-500 text-sm">Tidak ada komponen yang cocok dengan pencarian.</p>'}
             </div>
         `;
     } else if (currentTab === 'video') {
