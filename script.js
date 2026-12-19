@@ -500,18 +500,7 @@ function renderContent(searchQuery = '') {
                         Fakultas Teknik • Program Studi Teknik Elektro
                     </p>
                 </div>
-
-                <!-- Card: Dosen Pengampu (Tanpa Foto) -->
-                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex items-center gap-4">
-                    <div class="p-3 bg-blue-50 text-blue-600 rounded-xl shrink-0">
-                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Dosen Pengampu</span>
-                        <h4 class="text-base font-bold text-slate-800 mt-0.5">Luki Utomo S.T., M.T.</h4>
-                    </div>
-                </div>
-
+                
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
                     ${filtered.map(a => `
                         <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:border-blue-400 transition-all flex flex-col">
@@ -533,7 +522,18 @@ function renderContent(searchQuery = '') {
                         </div>
                     `).join('') || '<p class="text-slate-500 text-sm col-span-full">Tidak ada anggota yang cocok dengan pencarian.</p>'}
                 </div>
-            </div>
+
+                <!-- Card: Dosen Pengampu (Tanpa Foto) -->
+                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-blue-50 text-blue-600 rounded-xl shrink-0">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Dosen Pengampu</span>
+                        <h4 class="text-base font-bold text-slate-800 mt-0.5">Luki Utomo S.T., M.T.</h4>
+                    </div>
+                </div>
+            </div>           
         `;
     }
 
