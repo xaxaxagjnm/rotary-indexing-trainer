@@ -29,6 +29,7 @@ const DATA_PANDUAN = [
         langkah: [
             `Hubungkan Wi-Fi HP ke SSID: <code class="bg-slate-100 text-amber-700 px-1.5 py-0.5 rounded font-mono text-xs">ROTARY INDEXING TRAINER</code> (tanpa password).`,
             `Buka browser lalu akses <code class="bg-slate-100 text-amber-700 px-1.5 py-0.5 rounded font-mono text-xs">http://192.168.4.1</code> (atau <code class="bg-slate-100 text-amber-700 px-1.5 py-0.5 rounded font-mono text-xs">http://indexing.local</code>).`,
+            `Masukkan Username: <code class="bg-slate-100 text-amber-700 px-1.5 py-0.5 rounded font-mono text-xs">UNPAM_TE</code> dan Password: <code class="bg-slate-100 text-amber-700 px-1.5 py-0.5 rounded font-mono text-xs">1234</code> untuk masuk ke halaman kontrol.`,
             `Panel fisik dan smartphone dapat digunakan bersamaan secara <em>real-time</em>.`,
             `Ketuk lingkaran ST-1 s/d ST-6 untuk menggerakkan meja langsung menuju pos tersebut sambil tetap berhenti jeda (<code class="bg-slate-100 text-amber-700 px-1.5 py-0.5 rounded font-mono text-xs">DELAY</code>) di tiap pos perantara.`
         ]
@@ -129,33 +130,33 @@ const DATA_VIDEO = [
         judul: "Tutorial Lengkap Rotary Indexing Trainer",
         durasi: "10:00",
         deskripsi: "Panduan lengkap pengoperasian panel fisik, proses homing, serta kontrol via smartphone.",
-        embedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ" // Ganti dengan link embed YouTube Anda
+        embedUrl: "https://www.youtube.com/embed/M5jG0sdCx9A?si=feqosM0V5UqHkTBT"
     }
 ];
 
 // Data Anggota Penyusun Trainer (5 Orang - sesuai foto)
-// Isi properti 'foto' dengan path file gambar lokal (misal: "assets/images/imam.jpg") atau URL foto.
+
 const DATA_ANGGOTA = [
     {
         no: 1,
         nama: "IMAM MURAD",
         peran: "Anggota Tim",
         id: "241010100583",
-        foto: ""
+        foto: "imam.jpeg"
     },
     {
         no: 2,
-        nama: "MOHAMAD IQBAL SOLIKIN",
+        nama: "MOHAMAD IQBAL SOLIKHIN",
         peran: "Anggota Tim",
-        id: "241010100542",
-        foto: ""
+        id: "241010100424",
+        foto: "iqbal.jpeg"
     },
     {
         no: 3,
         nama: "KHAIRUL ANWAR",
         peran: "Anggota Tim",
         id: "241010100361",
-        foto: ""
+        foto: "khairul.jpeg"
     },
     {
         no: 4,
@@ -166,10 +167,10 @@ const DATA_ANGGOTA = [
     },
     {
         no: 5,
-        nama: "ANGGI PRASETIO",
+        nama: "ANGGI PRASETYO",
         peran: "Anggota Tim",
         id: "241010100611",
-        foto: ""
+        foto: "anggi.jpeg"
     }
 ];
 
@@ -200,7 +201,7 @@ function switchTab(tabName) {
         panduan: 'Panduan Operasional',
         spesifikasi: 'Komponen yang Digunakan',
         video: 'Video Tutorial',
-        anggota: 'Tim Penyusun'
+        anggota: 'Informasi Tim Pembuat'
     };
     document.getElementById('page-title').textContent = titles[tabName] || 'Dashboard';
 
@@ -232,6 +233,45 @@ function renderContent(searchQuery = '') {
                     <h3 class="text-xl font-bold text-slate-800">Portal Dokumentasi Rotary Indexing Trainer</h3>
                 </div>
               
+                <!-- Card: Peringatan Keselamatan & Operasional -->
+                <div class="bg-amber-50 rounded-xl border border-amber-200 p-5 shadow-sm mb-6">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="p-2 bg-amber-100 text-amber-700 rounded-lg">
+                            <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-amber-900">Peringatan Keselamatan &amp; Operasional</h3>
+                            <p class="text-xs text-amber-700">Wajib diperhatikan sebelum mengoperasikan alat</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-2 text-xs sm:text-sm text-amber-950 leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 mt-0.5 shrink-0"></i>
+                            <span>Operasikan alat secara tertib sesuai prosedur pada <strong>Panduan Operasional</strong> dan petunjuk praktikum.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 mt-0.5 shrink-0"></i>
+                            <span>Tangani perangkat dengan hati-hati; <strong>dilarang membanting, menginjak, memukul</strong> atau memberikan benturan keras.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 mt-0.5 shrink-0"></i>
+                            <span>Hindari memberikan beban melebihi batas kapasitas maksimal meja putar, yaitu <strong>1 kg</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 mt-0.5 shrink-0"></i>
+                            <span>Jangan diputar paksa rotary board atau ditahan saat sedang beroperasi.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 mt-0.5 shrink-0"></i>
+                            <span>Jangan <strong>mengganti</strong> username dan password browser untuk masuk ke halaman kontrol.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 mt-0.5 shrink-0"></i>
+                            <span><strong>Segera hentikan pengoperasian</strong> apabila ditemukan suara tidak normal, getaran berlebihan, bau terbakar, atau panas berlebih.</span>
+                        </li>
+                    </ul>
+                </div>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div onclick="switchTab('panduan')" class="cursor-pointer bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:border-blue-400 transition-all">
                         <div class="flex items-center justify-between">
@@ -256,39 +296,58 @@ function renderContent(searchQuery = '') {
                     </div>
                     <div onclick="switchTab('anggota')" class="cursor-pointer bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:border-blue-400 transition-all">
                         <div class="flex items-center justify-between">
-                            <span class="text-sm font-medium text-slate-500">Tim Penyusun</span>
+                            <span class="text-sm font-medium text-slate-500">Informasi Tim Pembuat</span>
                             <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg"><i data-lucide="users" class="w-5 h-5"></i></div>
                         </div>
                         <p class="text-2xl font-bold text-slate-800 mt-3">${DATA_ANGGOTA.length} Orang</p>
                     </div>
                 </div>
                 <!-- Card: Detail Alat & Kegunaan -->
-            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-                 <div class="flex items-center gap-2.5 mb-3">
-                     <div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
-                        <i data-lucide="info" class="w-5 h-5"></i>
+                <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
+                            <i data-lucide="info" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-800">Detail Alat & Kegunaan</h3>
                     </div>
-                    <h3 class="text-base font-bold text-slate-800">Detail Alat & Kegunaan</h3>
-                </div>
-                <p class="text-sm text-slate-700 leading-relaxed">
-                    <strong>Deskripsi Umum:</strong> Perangkat peraga (<em>trainer kit</em>) berbasis mikrokontroler yang menyimulasikan meja putar indeks (<em>rotary indexing table</em>) pada lini produksi otomasi industri. Menggunakan piringan akrilik warna hitam yang terbagi menjadi 6 pos kerja (<strong>ST-1 s/d ST-6</strong>) berjarak seragam <strong>60°</strong> (360° ÷ 6) dan digerakkan motor stepper melalui transmisi <em>pulley-belt</em> GT2 rasio <strong>1:3</strong>. Sistem memiliki dua antarmuka <em>real-time</em>: panel konsol fisik (LCD 16x2 I2C, Rotary Encoder, 3 Push Button) dan Web-Based HMI lokal via Wi-Fi ESP32 tanpa internet.
-                </p>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        <strong>Deskripsi Umum:</strong> Perangkat peraga (<em>trainer kit</em>) berbasis mikrokontroler yang menyimulasikan meja putar indeks (<em>rotary indexing table</em>) pada lini produksi otomasi industri. Menggunakan piringan akrilik warna hitam yang terbagi menjadi 6 pos kerja (<strong>ST-1 s/d ST-6</strong>) berjarak seragam <strong>60°</strong> (360° ÷ 6) dan digerakkan motor stepper melalui transmisi <em>pulley-belt</em> GT2 rasio <strong>1:3</strong>. Sistem memiliki dua antarmuka <em>real-time</em>: panel konsol fisik (LCD 16x2 I2C, Rotary Encoder, 3 Push Button) dan Web-Based HMI lokal via Wi-Fi ESP32 tanpa internet.
+                    </p>
 
-                 <!-- Card: Diagram Blok Sistem -->
-                    <div class="max-w-5xl mx-auto bg-white rounded-xl border border-slate-200 p-6 shadow-sm mt-6">
-                        <div class="flex items-center gap-2.5 mb-4">
-                            <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
-                                <i data-lucide="workflow" class="w-5 h-5"></i>
+                    <!-- Card: Unduh Kode Pemrograman ESP32 (.zip) -->
+                    <div class="max-w-5xl mx-auto bg-white rounded-xl border border-slate-200 p-6 shadow-sm mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div class="flex items-start gap-3.5">
+                            <div class="p-3 bg-indigo-50 text-indigo-600 rounded-xl shrink-0">
+                                <i data-lucide="file-archive" class="w-6 h-6"></i>
                             </div>
                             <div>
-                                <h3 class="text-base font-bold text-slate-800">Diagram Blok Sistem</h3>
-                                <p class="text-xs text-slate-500">Alur input, kontroler ESP32, output, mekanik, dan umpan balik sensor homing</p>
+                                <h3 class="text-base font-bold text-slate-800">Kode Pemrograman ESP32</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                                    Unduh arsip <strong>.zip</strong> berisi source code firmware mikrokontroler ESP32 (Arduino IDE / PlatformIO) untuk proyek <em>Rotary Indexing Trainer</em>.
+                                </p>
                             </div>
                         </div>
-                        <div class="rounded-lg border border-slate-200 overflow-hidden bg-slate-50">
-                            <img src="diagramblok.jpeg" alt="Diagram Blok Proses Rotary Indexing Trainer 6-Station" class="w-full h-auto object-contain">
+                        <a href="Code_Rotary_Indexing_Trainer.zip" download class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg shadow-sm transition-colors shrink-0">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Unduh ZIP</span>
+                        </a>
+                    </div>
+
+                 <!-- Diagram Blok Sistem (Menyatu di dalam Card Detail Alat) -->
+                <div class="mt-6 pt-5 border-t border-slate-100">
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
+                            <i data-lucide="workflow" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-slate-800">Diagram Blok Sistem</h3>
+                            <p class="text-xs text-slate-500">Alur input, kontroler ESP32, output, mekanik, dan umpan balik sensor homing</p>
                         </div>
                     </div>
+                    <div class="overflow-hidden">
+                        <img src="diagramblok.jpeg" alt="Diagram Blok Proses Rotary Indexing Trainer 6-Station" class="w-full h-auto object-contain">
+                    </div>
+                </div>
                     
                 <!-- Fungsi & Tujuan Pembelajaran -->
                 <div class="mt-5 pt-5 border-t border-slate-100">
@@ -440,6 +499,17 @@ function renderContent(searchQuery = '') {
                     <p class="text-sm text-slate-600 mt-1">
                         Fakultas Teknik • Program Studi Teknik Elektro
                     </p>
+                </div>
+
+                <!-- Card: Dosen Pengampu (Tanpa Foto) -->
+                <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex items-center gap-4">
+                    <div class="p-3 bg-blue-50 text-blue-600 rounded-xl shrink-0">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Dosen Pengampu</span>
+                        <h4 class="text-base font-bold text-slate-800 mt-0.5">Luki Utomo S.T., M.T.</h4>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
