@@ -128,7 +128,7 @@ const DATA_KOMPONEN = [
 const DATA_VIDEO = [
     {
         judul: "Tutorial Lengkap Rotary Indexing Trainer",
-        durasi: "10:00",
+        durasi: "05:29",
         deskripsi: "Panduan lengkap pengoperasian panel fisik, proses homing, serta kontrol via smartphone.",
         embedUrl: "https://www.youtube.com/embed/M5jG0sdCx9A?si=feqosM0V5UqHkTBT"
     }
