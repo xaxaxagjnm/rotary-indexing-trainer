@@ -273,6 +273,23 @@ function renderContent(searchQuery = '') {
                 <p class="text-sm text-slate-700 leading-relaxed">
                     <strong>Deskripsi Umum:</strong> Perangkat peraga (<em>trainer kit</em>) berbasis mikrokontroler yang menyimulasikan meja putar indeks (<em>rotary indexing table</em>) pada lini produksi otomasi industri. Menggunakan piringan akrilik warna hitam yang terbagi menjadi 6 pos kerja (<strong>ST-1 s/d ST-6</strong>) berjarak seragam <strong>60°</strong> (360° ÷ 6) dan digerakkan motor stepper melalui transmisi <em>pulley-belt</em> GT2 rasio <strong>1:3</strong>. Sistem memiliki dua antarmuka <em>real-time</em>: panel konsol fisik (LCD 16x2 I2C, Rotary Encoder, 3 Push Button) dan Web-Based HMI lokal via Wi-Fi ESP32 tanpa internet.
                 </p>
+
+                 <!-- Card: Diagram Blok Sistem -->
+                    <div class="max-w-5xl mx-auto bg-white rounded-xl border border-slate-200 p-6 shadow-sm mt-6">
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
+                                <i data-lucide="workflow" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-bold text-slate-800">Diagram Blok Sistem</h3>
+                                <p class="text-xs text-slate-500">Alur input, kontroler ESP32, output, mekanik, dan umpan balik sensor homing</p>
+                            </div>
+                        </div>
+                        <div class="rounded-lg border border-slate-200 overflow-hidden bg-slate-50">
+                            <img src="diagramblok.jpeg" alt="Diagram Blok Proses Rotary Indexing Trainer 6-Station" class="w-full h-auto object-contain">
+                        </div>
+                    </div>
+                    
                 <!-- Fungsi & Tujuan Pembelajaran -->
                 <div class="mt-5 pt-5 border-t border-slate-100">
                     <h4 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
@@ -302,7 +319,7 @@ function renderContent(searchQuery = '') {
                         </li>
                     </ul>
                 </div>
-
+               
                 <!-- Capaian Kompetensi Praktikum -->
                 <div class="mt-5 pt-5 border-t border-slate-100">
                     <h4 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
